@@ -5,7 +5,6 @@ export const routes = {
   universities: '/universities',
   hecvat: '/universities/hecvat',
   partners: '/partners',
-  team: '/team',
   faq: '/faq',
   contact: '/contact',
   bookDemo: '/book-demo',
