@@ -5,15 +5,15 @@ import PageIntro from '../../components/PageIntro.astro';
 import { routes } from '../../data/site';
 
 const deliverables = [
-  { title: 'HECVAT', body: 'The completed Higher Education Community Vendor Assessment Toolkit. [Confirm version, e.g. HECVAT 3]' },
+  { title: 'HECVAT', body: 'The completed Higher Education Community Vendor Assessment Toolkit.' },
   { title: 'Privacy policy', body: 'How student data is collected, encrypted, stored and protected.' },
   { title: 'Statement of work', body: 'Scope, onboarding timeline and support for your campus.' },
-  { title: '[Optional: architecture or data-flow overview]', body: '[Add if you have one — security teams often ask.]' },
+  { title: 'Architecture Overview', body: 'A high level analysis of our software and data flow.' },
 ];
 
 const nextSteps = [
   { title: 'Submit the form', body: 'Tell us who you are and which documents you need.' },
-  { title: 'We verify your institution', body: 'A member of our team confirms your request within [1 business day].' },
+  { title: 'We verify your institution', body: 'A member of our team confirms your request within one business day.' },
   { title: 'Documents arrive securely', body: 'Sent to your institutional email — plus an optional walkthrough call.' },
 ];
 
@@ -22,9 +22,8 @@ const docs = ['HECVAT', 'Privacy policy', 'Statement of work'];
 const timelines = ['This month', 'This semester', 'Just exploring'];
 
 const faqs = [
-  { q: 'Do you require an NDA?', a: '[Yes / No — describe. Many vendors share HECVAT freely and reserve detailed architecture docs for after an NDA.]' },
-  { q: 'Can you fill out our own security questionnaire?', a: '[Yes — attach it to your request or mention it in the notes, and we’ll return it within X business days.]' },
-  { q: 'Where is student data hosted?', a: '[Hosting provider and region — confirm.]' },
+  { q: 'Can you fill out our own security questionnaire?', a: 'Yes — attach it to your request or mention it in the notes, and we’ll return it within 5 business days.' },
+  { q: 'Where is student data hosted?', a: 'All data is hosted in the United States.' },
   { q: 'Who can we talk to directly?', a: 'Our cofounders handle security reviews personally. Check the walkthrough box and we’ll set up a call.' },
 ];
 
@@ -77,7 +76,7 @@ const checkPath = '<path d="m5 12 5 5L20 7"></path>';
       </div>
       <div class="panel notice">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563A8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg>
-        <p>We share security documentation only with verified institutional email addresses. [Note if an NDA is required before sharing.]</p>
+        <p>We share security documentation only with verified institutional email addresses.</p>
       </div>
     </div>
 
@@ -148,7 +147,7 @@ const checkPath = '<path d="m5 12 5 5L20 7"></path>';
           <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2563A8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" set:html={checkPath}></svg>
         </div>
         <h2 class="done__title" tabindex="-1" data-done-title>Request received</h2>
-        <p class="done__lead">Thanks, <span data-first-name>there</span>. We’ll verify <span data-inst-name>your institution</span> and send your documents to <strong data-email-shown></strong> within [1 business day].</p>
+        <p class="done__lead">Thanks, <span data-first-name>there</span>. We’ll verify <span data-inst-name>your institution</span> and send your documents to <strong data-email-shown></strong> within 1 business day.</p>
         <div class="done__summary">
           <span class="stack__title">You requested</span>
           <span class="text-2" data-doc-summary></span>
