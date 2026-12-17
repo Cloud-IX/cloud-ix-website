@@ -25,7 +25,7 @@ const toc = [
 ];
 
 const collected = [
-  { category: 'Account', includes: 'Sign-in identifier, institutional email, role (student, employee, administrator), campus; for administrators, also name and title', source: "Your Institution's sign-on system" },
+  { category: 'Account', includes: 'Sign-in identifier, institutional email, mobile phone number (if you use text-message sign-in codes), role (student, employee, administrator), campus; for administrators, also name and title', source: 'You, when you sign in with your institutional email' },
   { category: 'Reports you submit', includes: 'What you enter in a reporting form, which goes to the Institution office named on the form', source: 'You' },
   { category: 'Anonymous reports', includes: 'Incident type, date, and general location (Clery geography); no name or contact details', source: 'You' },
   { category: 'Sky conversations', includes: 'Messages you exchange with Sky', source: 'You' },
@@ -41,8 +41,8 @@ const notDone = [
 ];
 
 const retention = [
-  { data: 'Sky conversations', kept: "30 days or the Institution's setting" },
-  { data: 'Security logs', kept: '90 days' },
+  { data: 'Sky conversations', kept: 'On your device only. OpenAI copies up to 30 days; LangSmith records up to 14 days' },
+  { data: 'Security logs', kept: '30 days (Google Cloud audit logs: 400 days)' },
   { data: 'Reports and Clery incident data', kept: 'As the Institution directs; Clery records generally must be kept about seven years' },
   { data: 'Account data', kept: "While your Institution's account is active" },
   { data: 'All Institution data after the Services Agreement ends', kept: 'Returned to the Institution, then deleted within 60 days, with written certification' },
@@ -57,7 +57,7 @@ const retention = [
 
   <LegalDocWithToc
     title="Cloud IX Platform Privacy Notice"
-    updated="November 16th, 2026"
+    updated="December 15th, 2026"
     notice="If you are in danger, call 911. For a mental-health crisis, call or text 988. Cloud IX does not monitor conversations in real time."
     toc={toc}
     crossLink={{ href: routes.terms, label: 'Read our Terms of Use →' }}
@@ -84,8 +84,8 @@ const retention = [
     <p>We do not ask for Social Security numbers, financial account numbers, government ID numbers, dates of birth, or precise location, and the mobile app does not access your device's location. Please do not include them in messages or reports.</p>
 
     <h2 id="3-sky-the-ai-assistant">3. Sky, the Assistant</h2>
-    <p>Sky is powered by Langchain, which processes your messages only to generate Sky's replies and may not use them to train its models. Cloud IX does not use your conversations to train AI models either.</p>
-    <p>Your Sky conversations are not shared with your Institution unless you submit a formal report or the law requires disclosure (see Section 6). Conversations are deleted after 30&nbsp;days unless your Institution sets a different period.</p>
+    <p>Sky is powered by OpenAI, which processes your messages only to generate Sky's replies and does not use them to train its models. OpenAI may keep messages for up to 30&nbsp;days to monitor for abuse, and LangSmith, which we use to troubleshoot Sky, keeps conversation records for up to 14&nbsp;days. Cloud IX does not use your conversations to train AI models either.</p>
+    <p>Your Sky conversations are not shared with your Institution unless you submit a formal report or the law requires disclosure (see Section 6). Starting with our January 2027 launch, your Sky conversations are stored only on your device, not on our servers.</p>
 
     <h2 id="4-how-we-use-information">4. How We Use Information</h2>
     <p>We use personal information only to provide the Platform to your Institution: signing you in, delivering reports to the right office, operating Sky, sending service notices, keeping the Platform secure, and providing support. We use de-identified, aggregated data to maintain and improve the Platform and to give your Institution usage reports.</p>
@@ -98,7 +98,7 @@ const retention = [
     <h2 id="6-when-we-share-information">6. When We Share Information</h2>
     <ol>
       <li><strong>Your Institution.</strong> Reports you submit, administrator account data, and aggregated usage reports. Incident counts are reported only to your own Institution, and we do not publish counts.</li>
-      <li><strong>Subprocessors.</strong> Companies that host and operate the Platform for us. They are bound by contract to use data only to serve Cloud IX and to protect it to our standards.</li>
+      <li><strong>Subprocessors.</strong> Companies that host and operate the Platform for us, currently Google Cloud (hosting), OpenAI (generating Sky's replies), LangSmith (troubleshooting Sky), Twilio (text-message sign-in codes) and Auth0 (administrator sign-in). They are bound by contract to use data only to serve Cloud IX and to protect it to our standards.</li>
       <li><strong>Legal process.</strong> We disclose information in response to a subpoena, court order, or other legal process. We refer requests to your Institution where possible and notify it before responding unless the law forbids notice. Public-records requests are referred to your Institution.</li>
       <li><strong>Emergencies.</strong> Sky does not monitor conversations for crises or alert anyone; if you mention a crisis, it shows crisis resources such as 911, 988, and campus contacts. If Cloud IX staff otherwise learn of an imminent threat to someone's health or safety, for example through a support request, we may share necessary information with your Institution's designated contact or emergency services, as the law permits.</li>
       <li><strong>Business transfers.</strong> If Cloud IX is sold or merges, personal information may transfer only to a successor bound by this Notice and the Services Agreement. We will notify your Institution in advance, and it may require return and deletion of its data.</li>
@@ -119,7 +119,7 @@ const retention = [
     </div>
 
     <h2 id="8-security">8. Security</h2>
-    <p>We encrypt data in transit (TLS 1.2 or higher) and at rest, host the Platform with GCP in the United States, limit staff access to those who need it, and log that access. We complete the EDUCAUSE HECVAT and CAIQ CSA STAR Assessment. If we confirm a breach affecting your Institution's data, we will notify the Institution within 72 hours and support it in notifying affected people as the law requires. No system is perfectly secure.</p>
+    <p>We encrypt data in transit (TLS 1.2 or higher) and at rest, host the Platform with GCP in the United States, limit staff access to those who need it, and log that access. We complete the EDUCAUSE HECVAT. If we confirm a breach affecting your Institution's data, we will notify the Institution within 72 hours and support it in notifying affected people as the law requires. No system is perfectly secure.</p>
 
     <h2 id="9-your-rights-and-requests">9. Your Rights and Requests</h2>
     <p>Your Institution controls your records, so requests to access, correct, or delete your information should go to your Institution, which may ask us to act on them. We will help it respond. Some records, such as Clery incident data or reports already submitted, may need to be kept even if you ask for deletion. If you are unsure whom to contact, write to <a href="mailto:support@cloud-ix.com">support@cloud-ix.com</a> and we will forward your request.</p>
