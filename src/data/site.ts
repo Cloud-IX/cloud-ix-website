@@ -14,8 +14,6 @@ export const routes = {
 
 export const external = {
   blog: 'https://isabellakulstad.substack.com/',
-  about: 'https://www.cloud-ix.com/about',
-  careers: 'https://www.cloud-ix.com/hiring',
   quickExit: 'https://www.google.com',
 } as const;
 
@@ -40,9 +38,7 @@ export const footerNav = [
   {
     title: 'Company',
     links: [
-      { label: 'About', href: external.about },
       { label: 'Partners', href: routes.partners },
-      { label: 'Careers', href: external.careers },
       { label: 'Blog', href: external.blog },
     ],
   },
