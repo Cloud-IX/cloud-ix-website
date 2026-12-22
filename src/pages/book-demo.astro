@@ -253,6 +253,17 @@ const first = days[0];
     .days { gap: 6px; }
     .day__num { font-size: 22px; }
   }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    /* The scheduler comes first and overlaps the clouds; the details follow. */
+    .booking { margin-top: -90px; padding-bottom: 64px; gap: 28px; }
+    .scheduler { order: -1; }
+    .about { padding-top: 0; gap: 22px; }
+    .sub-h { font-size: 22px; }
+    .dfaq { padding-bottom: 72px; gap: 20px; }
+    .dfaq__card { padding: 20px; }
+  }
 </style>
 
 <script>

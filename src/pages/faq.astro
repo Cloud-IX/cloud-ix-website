@@ -205,4 +205,28 @@ const filters = [{ id: 'all', label: 'All' }, ...groups.map((g) => ({ id: g.id, 
   .more__lead { position: relative; margin: 0; max-width: 32rem; font-size: 19px; color: var(--ink-2); }
   .more__actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
   .more__actions :global(.button) { padding-left: 30px; padding-right: 30px; }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    .notice-wrap { margin-top: -90px; padding-bottom: 20px; }
+    .notice { padding: 20px; gap: 14px; border-radius: 20px; }
+    .notice__title { font-size: 18px; }
+    .notice__actions { width: 100%; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .notice__btn { text-align: center; padding: 12px 10px; }
+    .faq-list { padding-top: 12px; padding-bottom: 64px; }
+    /* Category filters: one sideways-scrolling row. */
+    .filters {
+      flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none;
+      margin: 0 calc(-1 * var(--gutter)); padding: 2px var(--gutter) 8px;
+    }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter { flex: none; padding: 9px 16px; font-size: 15px; }
+    .faq-group__title { font-size: 22px; }
+    .more { padding-bottom: 72px; }
+    .more__box { padding: 52px 22px 84px; border-radius: 28px; }
+    .more__title { font-size: clamp(1.8rem, 8vw, 2.2rem); }
+    .more__lead { font-size: 17px; }
+    .more__actions { flex-direction: column; align-self: stretch; }
+    .more__actions > :global(*) { width: 100%; }
+  }
 </style>

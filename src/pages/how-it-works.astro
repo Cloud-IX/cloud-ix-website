@@ -451,6 +451,58 @@ const skyCloud = 'M11 26h20a8 8 0 0 0 1.2-15.9A10 10 0 0 0 13 8.2 9 9 0 0 0 11 2
     .path { padding: 40px 24px; }
     .dd__card { padding: 28px 24px; }
   }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    .journey { padding-top: 16px; padding-bottom: 72px; gap: 20px; }
+    .journey__body { gap: 20px; }
+    .journey__steps { flex-basis: 100%; }
+    /* Steps become a sideways strip above the phone, so the phone is always in view. */
+    .journey__tablist {
+      flex-direction: row; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin: 0 calc(-1 * var(--gutter)); padding: 4px var(--gutter) 12px; scrollbar-width: none;
+      scroll-padding-inline: var(--gutter);
+    }
+    .journey__tablist::-webkit-scrollbar { display: none; }
+    .step {
+      flex: none; width: 74%; max-width: 280px; scroll-snap-align: start; padding: 14px 16px; gap: 12px;
+      background: var(--surface); border-color: var(--line); border-width: 1.5px; border-radius: 18px;
+    }
+    .step[aria-selected='true'] { border-width: 1.5px; }
+    .step__num { width: 34px; height: 34px; }
+    .step__title { font-size: 17px; }
+    .step__body { font-size: 14px; }
+    .progress { margin-top: 0; }
+    .journey__stage { flex-basis: 100%; min-height: 0; }
+    .orbit { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+    .phone { width: 290px; border-radius: 42px; padding: 10px; }
+    .phone__screen { height: 520px; border-radius: 33px; padding: 46px 14px 22px; }
+
+    .layers { padding-bottom: 72px; gap: 32px; }
+    .layer { padding: 18px; gap: 14px; }
+    .layer__title { font-size: 18px; }
+    .rings { width: 340px; }
+    .ring-label--campus { transform: translate(-50%, -92px); }
+    .ring-label--community { transform: translate(-50%, -140px); }
+
+    .pipe { padding-top: 72px; padding-bottom: 72px; gap: 24px; }
+    .pipe__row { flex-direction: column; gap: 6px; }
+    .pipe__card { flex: none; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 18px; }
+    .pipe__tile { width: 44px; height: 44px; border-radius: 14px; flex: none; }
+    .pipe__title { flex: 1 1 0; font-size: 18px; }
+    .pipe__body { flex: 1 1 100%; }
+    .pipe__arrow { animation: none; }
+    .pipe__arrow svg { display: block; transform: rotate(90deg); }
+
+    .dd { padding-top: 72px; padding-bottom: 72px; gap: 24px; }
+    .dd__row { gap: 14px; }
+    .dd__list { font-size: 16px; gap: 12px; }
+
+    .paths { padding-bottom: 72px; gap: 14px; }
+    .path { padding: 32px 22px; border-radius: 26px; }
+    .path__actions { flex-direction: column; }
+    .path__actions > :global(*) { width: 100%; }
+  }
 </style>
 
 <script>
@@ -478,6 +530,11 @@ const skyCloud = 'M11 26h20a8 8 0 0 0 1.2-15.9A10 10 0 0 0 13 8.2 9 9 0 0 0 11 2
       panel?.setAttribute('aria-labelledby', `step-tab-${i}`);
       if (stepNum) stepNum.textContent = String(i + 1);
       if (progress) progress.style.width = `${(i + 1) * 20}%`;
+      // On phones the steps are a sideways strip: keep the current one in view without moving the page.
+      const strip = tabs[i].parentElement;
+      if (strip && strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: tabs[i].offsetLeft - tabs[0].offsetLeft, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
     };
 
     const stopAuto = () => {

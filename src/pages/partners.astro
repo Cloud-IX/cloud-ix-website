@@ -392,4 +392,37 @@ const steps = [
   .cta__lead { position: relative; margin: 0; max-width: 34rem; font-size: 19px; color: var(--ink-2); }
   .cta__actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
   .cta__actions :global(.button) { padding-left: 30px; padding-right: 30px; }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    .tracks { padding-top: 8px; padding-bottom: 64px; gap: 22px; }
+    .track-tabs { gap: 12px; }
+    .track-tab { padding: 20px; gap: 8px; }
+    .track-tab__title { font-size: 19px; }
+    .track-panels { padding: 26px 20px; border-radius: 24px; }
+    .track-panel { gap: 20px; }
+    .track-panel__title { font-size: 23px; }
+    .track-items { gap: 10px; }
+    .track-item { padding: 18px; }
+    .terms { gap: 20px; }
+
+    .principles__inner { padding-top: 72px; padding-bottom: 72px; gap: 24px; }
+    .principle-list { gap: 12px; }
+    .principle { padding: 22px; }
+
+    .process { padding-top: 64px; padding-bottom: 64px; gap: 24px; }
+    .steps { gap: 12px; }
+    .step { padding: 22px; }
+
+    .founding { padding-bottom: 64px; gap: 20px; }
+    .spots { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .spot { min-height: 96px; padding: 14px; }
+
+    .cta { padding: 0 var(--gutter) 72px; }
+    .cta__card { padding: 56px 22px 88px; border-radius: 28px; }
+    .cta__title { font-size: clamp(2rem, 9vw, 2.4rem); }
+    .cta__lead { font-size: 17px; }
+    .cta__actions { flex-direction: column; align-self: stretch; }
+    .cta__actions > :global(*) { width: 100%; }
+  }
 </style>

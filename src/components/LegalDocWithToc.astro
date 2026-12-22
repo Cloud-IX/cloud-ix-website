@@ -19,12 +19,14 @@ const { title, updated, notice, toc, crossLink, updatedTone = 'muted' } = Astro.
 ---
 <section class="legal-body">
   <nav aria-label="On this page" class="toc">
-    <span class="toc__title">On this page</span>
-    <ol class="toc__list">
-      {toc.map((t) => (
-        <li><a class="navlink" href={`#${t.id}`}>{t.label}</a></li>
-      ))}
-    </ol>
+    <details class="toc__details" open data-toc>
+      <summary class="toc__title">On this page <svg class="toc__chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></summary>
+      <ol class="toc__list">
+        {toc.map((t) => (
+          <li><a class="navlink" href={`#${t.id}`}>{t.label}</a></li>
+        ))}
+      </ol>
+    </details>
     <a class="toc__cross" href={crossLink.href}>{crossLink.label}</a>
   </nav>
   <article aria-labelledby="doc-title" class="doc">
@@ -37,6 +39,25 @@ const { title, updated, notice, toc, crossLink, updatedTone = 'muted' } = Astro.
     <slot />
   </article>
 </section>
+<script>
+  // Phones: start the table of contents collapsed, close it after a jump,
+  // and label each table cell so rows can stack as cards.
+  const small = window.matchMedia('(max-width: 899px)');
+  const toc = document.querySelector<HTMLDetailsElement>('[data-toc]');
+  if (toc) {
+    const sync = () => { toc.open = !small.matches; };
+    sync();
+    small.addEventListener('change', sync);
+    toc.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (small.matches) toc.open = false; }));
+  }
+  document.querySelectorAll<HTMLTableElement>('.doc table').forEach((table) => {
+    const heads = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent?.trim() ?? '');
+    table.querySelectorAll('tbody tr').forEach((tr) => {
+      Array.from(tr.children).forEach((td, i) => td.setAttribute('data-label', heads[i] ?? ''));
+    });
+    table.dataset.stack = 'true';
+  });
+</script>
 <style>
   .legal-body {
     position: relative; z-index: 2; max-width: var(--container); margin: -150px auto 0; padding: 0 var(--gutter) 104px;
@@ -51,7 +72,11 @@ const { title, updated, notice, toc, crossLink, updatedTone = 'muted' } = Astro.
   }
   /* Once the TOC wraps above the document it must not stick over the text. */
   @media (max-width: 899px) { .toc { position: static; margin-top: 0; max-width: none; } }
-  .toc__title { font-weight: 700; color: var(--night); font-size: 15px; }
+  .toc__details { display: flex; flex-direction: column; gap: 12px; }
+  .toc__title { font-weight: 700; color: var(--night); font-size: 15px; list-style: none; display: flex; align-items: center; justify-content: space-between; }
+  .toc__title::-webkit-details-marker { display: none; }
+  .toc__chev { display: none; transition: transform .2s ease; }
+  .toc__details[open] .toc__list { margin-top: 12px; }
   .toc__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .toc__list a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
   .toc__cross { margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); font-weight: 700; font-size: 15px; }
@@ -62,7 +87,36 @@ const { title, updated, notice, toc, crossLink, updatedTone = 'muted' } = Astro.
     border-radius: 32px; padding: 48px 52px; box-shadow: 0 30px 80px rgba(37, 99, 168, 0.14);
     display: flex; flex-direction: column; gap: 16px;
   }
-  @media (max-width: 640px) { .doc { padding: 32px 22px; border-radius: 24px; } }
+  @media (max-width: 640px) { .doc { padding: 28px 20px; border-radius: 24px; } }
+
+  @media (max-width: 899px) {
+    .legal-body { margin-top: -90px; gap: 16px; padding-bottom: 72px; }
+    .toc { padding: 4px 20px; border-radius: 18px; gap: 0; }
+    .toc__title { cursor: pointer; min-height: 52px; font-size: 16px; }
+    .toc__chev { display: block; }
+    .toc__details[open] .toc__chev { transform: rotate(180deg); }
+    .toc__details[open] .toc__list { margin-top: 0; padding-bottom: 8px; }
+    .toc__list a { display: block; padding: 6px 0; font-size: 16px; }
+    .toc__cross { margin: 0 0 4px; padding: 14px 0 12px; }
+  }
+  @media (max-width: 640px) {
+    .doc :global(h2:not(.doc__title)) { font-size: 21px; margin-top: 20px; }
+    .doc > :global(p:not(.doc__updated)), .doc > :global(ol) { font-size: 16px; }
+    .doc > :global(ol) { padding-left: 20px; }
+    .doc__notice { padding: 16px; }
+    .doc__notice p { font-size: 15px; }
+    /* Tables become one card per row, each cell labelled with its column. */
+    .doc :global(table[data-stack]) { min-width: 0; }
+    .doc :global(table[data-stack] thead) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .doc :global(table[data-stack] tr) { display: block; padding: 12px 16px; border-top: 1px solid var(--line); }
+    .doc :global(table[data-stack] tbody tr:first-child) { border-top: 0; }
+    .doc :global(table[data-stack] td) { display: block; padding: 4px 0; border: 0; }
+    .doc :global(table[data-stack] td::before) {
+      content: attr(data-label); display: block; font-size: 12px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .doc :global(table[data-stack] td:first-child) { font-weight: 700; color: var(--night); }
+  }
   .doc__title {
     margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 2.8vw, 2.2rem);
     line-height: 1.15; letter-spacing: -0.02em; color: var(--night);
