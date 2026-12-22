@@ -9,4 +9,10 @@
   .cloud-bank { position: absolute; left: 0; right: 0; bottom: -1px; height: 220px; overflow: hidden; pointer-events: none; }
   .bank-back { position: absolute; bottom: 30px; left: 0; height: 190px; }
   .bank-front { position: absolute; bottom: 0; left: 0; height: 200px; }
+  /* Phones: a lower, wider-looking bank (the SVGs are stretched horizontally). */
+  @media (max-width: 720px) {
+    .cloud-bank { height: 140px; }
+    .bank-back { height: 120px; bottom: 18px; width: 300% !important; }
+    .bank-front { height: 120px; width: 300% !important; }
+  }
 </style>

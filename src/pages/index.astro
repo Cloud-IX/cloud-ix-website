@@ -362,4 +362,56 @@ const cloudPath = 'M40 78h120a28 28 0 0 0 2-55.9A40 40 0 0 0 86 14a30 30 0 0 0-4
   .cta__title { position: relative; font-size: clamp(2.2rem, 4.6vw, 3.8rem); line-height: 1.05; }
   .cta__lead { position: relative; max-width: 34rem; font-size: 19px; color: var(--ink-2); }
   .cta__actions { position: relative; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    .hero-moon { top: 92px; right: -28px; width: 104px; height: 104px; opacity: 0.7; }
+    .hero { padding-top: 12px; padding-bottom: 150px; gap: 40px; }
+    .hero__copy { gap: 20px; }
+    .hero__title { font-size: clamp(2.3rem, 10.4vw, 2.9rem); }
+    .hero__lead { font-size: 17px; }
+    .hero__actions { flex-direction: column; }
+    .hero__actions > :global(*) { width: 100%; }
+    .hero__visual { min-height: 0; padding: 12px 0; }
+    .orbits { width: 360px; height: 360px; margin: -180px 0 0 -180px; }
+    .phone { width: 280px; border-radius: 38px; padding: 10px; }
+    .phone__screen { height: 520px; overflow: hidden; border-radius: 30px; padding: 18px 14px 14px; gap: 12px; }
+    .bubble { font-size: 13.5px; }
+
+    .problem { padding-top: 48px; padding-bottom: 24px; gap: 24px; }
+    .problem__number { font-size: 4.6rem; }
+    .problem__caption { font-size: 17px; }
+
+    .how { padding-top: 48px; padding-bottom: 72px; gap: 28px; }
+    .steps { gap: 14px; }
+    /* Number/icon sits beside the title instead of above it. */
+    .step, .feature { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; row-gap: 8px; }
+    .step > p, .feature > p { grid-column: 1 / -1; }
+    .step :global(.icon-tile), .feature :global(.icon-tile) { width: 44px; height: 44px; border-radius: 14px; }
+    .step { padding: 22px 20px; }
+
+    .uni { padding-top: 72px; padding-bottom: 72px; gap: 36px; }
+    .uni__lead { font-size: 17px; }
+    .uni__actions { flex-direction: column; }
+    .uni__actions > :global(*) { width: 100%; }
+    .features { gap: 14px; }
+    .feature { padding: 20px; }
+
+    .testimonials { padding-top: 72px; padding-bottom: 72px; gap: 28px; }
+    .quote-hero { padding: 28px 24px; gap: 22px; border-radius: 24px; }
+    .quote { padding: 24px; }
+    .quote blockquote { font-size: 17px; }
+
+    .partners { padding-bottom: 72px; }
+    .partners__panel { padding: 32px 22px; gap: 28px; border-radius: 26px; }
+    .partners__copy :global(.partners__btn) { align-self: stretch; }
+    .partner-types { grid-template-columns: 1fr; gap: 10px; }
+    .partner-type { padding: 16px 18px; }
+
+    .cta { padding: 0 var(--gutter) 72px; }
+    .cta__card { padding: 56px 22px 88px; border-radius: 28px; gap: 18px; }
+    .cta__title { font-size: clamp(2rem, 9vw, 2.4rem); }
+    .cta__lead { font-size: 17px; }
+    .cta__actions { flex-direction: column; align-self: stretch; }
+    .cta__actions > :global(*) { width: 100%; }
+  }
 </style>

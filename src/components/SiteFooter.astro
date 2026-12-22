@@ -40,4 +40,13 @@ const year = new Date().getFullYear();
   .site-footer__bottom { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 14px; color: var(--muted); }
   .site-footer__bottom p { margin: 0; }
   .site-footer__bottom p:first-child { max-width: 46rem; }
+
+  @media (max-width: 720px) {
+    /* extra room at the bottom so the Quick exit button never hides the last line */
+    .site-footer__inner { padding-top: 44px; padding-bottom: 88px; gap: 32px; }
+    .site-footer__top { gap: 32px; }
+    .site-footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; width: 100%; }
+    .site-footer__col a { display: inline-flex; align-items: center; min-height: 32px; }
+    .site-footer__bottom { flex-direction: column; }
+  }
 </style>

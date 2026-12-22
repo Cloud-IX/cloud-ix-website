@@ -381,4 +381,25 @@ const direct = [
   .channel__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .channel__label { font-size: 14px; font-weight: 700; color: var(--muted); }
   .channel__value { font-weight: 700; color: var(--night); font-size: 17px; overflow-wrap: anywhere; }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    .notice-wrap { margin-top: -90px; padding-bottom: 20px; }
+    .notice { padding: 20px; gap: 14px; border-radius: 20px; }
+    .notice__title { font-size: 18px; }
+    .notice__actions { width: 100%; display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .notice__btn { text-align: center; padding: 12px 10px; }
+    .main { padding-top: 8px; padding-bottom: 64px; gap: 24px; }
+    .topics { gap: 10px; }
+    .topics__title { font-size: 22px; }
+    .topic { padding: 14px 16px; gap: 14px; border-radius: 18px; }
+    .topic__tile { width: 40px; height: 40px; }
+    .topic__body { font-size: 14px; }
+    .form-card { padding: 24px 18px; border-radius: 24px; }
+    .form { gap: 16px; }
+    .form__title { font-size: 24px; }
+    .direct { padding-bottom: 72px; gap: 20px; }
+    .direct__grid { gap: 10px; }
+    .channel { padding: 18px; }
+  }
 </style>

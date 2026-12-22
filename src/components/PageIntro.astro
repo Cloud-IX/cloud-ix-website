@@ -30,20 +30,32 @@ const {
 ---
 <div
   class:list={['container', 'page-intro', `page-intro--${align}`]}
-  style={`padding-top:${pad[0]}px;padding-bottom:${pad[1]}px;gap:${gap}px`}
+  style={`--pt:${pad[0]}px;--pb:${pad[1]}px;--gap:${gap}px;--title:${titleSize};--lead:${leadSize}px`}
 >
   {pill && <span class="pill rise">{pill}</span>}
-  <h1 class="display rise" style={`font-size:${titleSize};animation-delay:${pill ? '.1s' : '0s'}${titleMaxWidth ? `;max-width:${titleMaxWidth}` : ''}`}><slot name="title" /></h1>
-  {lead && <p class="rise page-intro__lead" style={`font-size:${leadSize}px;max-width:${leadMaxWidth};animation-delay:${pill ? '.2s' : '.1s'}`}>{lead}</p>}
+  <h1 class="display rise" style={`animation-delay:${pill ? '.1s' : '0s'}${titleMaxWidth ? `;max-width:${titleMaxWidth}` : ''}`}><slot name="title" /></h1>
+  {lead && <p class="rise page-intro__lead" style={`max-width:${leadMaxWidth};animation-delay:${pill ? '.2s' : '.1s'}`}>{lead}</p>}
   {Astro.slots.has('actions') && <div class="rise page-intro__actions" style="animation-delay:.3s"><slot name="actions" /></div>}
   <slot />
 </div>
 <style>
-  .page-intro { position: relative; z-index: 1; display: flex; flex-direction: column; }
+  .page-intro {
+    position: relative; z-index: 1; display: flex; flex-direction: column;
+    padding-top: var(--pt); padding-bottom: var(--pb); gap: var(--gap);
+  }
   .page-intro--center { align-items: center; text-align: center; }
   .page-intro--center .pill { align-self: center; }
-  .page-intro h1 { line-height: 1.05; }
-  .page-intro__lead { margin: 0; color: var(--ink-2); }
+  .page-intro h1 { line-height: 1.05; font-size: var(--title); }
+  .page-intro__lead { margin: 0; color: var(--ink-2); font-size: var(--lead); }
   .page-intro__actions { display: flex; flex-wrap: wrap; gap: 14px; }
   .page-intro--center .page-intro__actions { justify-content: center; }
+
+  /* Phones: less sky above and below the copy (the cloud bank is shorter too). */
+  @media (max-width: 720px) {
+    .page-intro { padding-top: min(var(--pt), 20px); padding-bottom: calc(var(--pb) - 70px); gap: min(var(--gap), 16px); }
+    .page-intro h1 { font-size: clamp(2.1rem, 9.6vw, 2.6rem); }
+    .page-intro__lead { font-size: 17px; }
+    .page-intro__actions { flex-direction: column; align-self: stretch; }
+    .page-intro__actions > :global(*) { width: 100%; }
+  }
 </style>

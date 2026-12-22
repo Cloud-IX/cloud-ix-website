@@ -21,4 +21,12 @@ import { external } from '../data/site';
     box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.95), 0 12px 32px rgba(14, 34, 64, 0.35);
   }
   .quick-exit:hover { color: #FFFFFF; }
+  /* Phones: smaller so it covers less text, still always on screen. */
+  @media (max-width: 720px) {
+    .quick-exit {
+      right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      gap: 6px; padding: 0 16px; min-height: 44px; font-size: 14px;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.95), 0 8px 22px rgba(14, 34, 64, 0.35);
+    }
+  }
 </style>

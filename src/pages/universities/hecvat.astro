@@ -398,4 +398,16 @@ const checkPath = '<path d="m5 12 5 5L20 7"></path>';
   .mini-faq__card { border-radius: 22px; padding: 26px 28px; display: flex; flex-direction: column; gap: 8px; }
   .mini-faq__q { font-size: 19px; }
   .mini-faq__a { margin: 0; color: var(--ink-2); font-size: 16px; }
+
+  /* ---------- Phones ---------- */
+  @media (max-width: 720px) {
+    /* The request form comes first and overlaps the clouds; the details follow. */
+    .body { margin-top: -90px; padding-bottom: 64px; gap: 28px; }
+    .form-card { order: -1; padding: 24px 18px; border-radius: 24px; }
+    .form__title { font-size: 24px; }
+    .info { padding-top: 0; gap: 20px; }
+    .info__h { font-size: 22px; }
+    .mini-faq { padding-bottom: 72px; gap: 20px; }
+    .mini-faq__card { padding: 20px; }
+  }
 </style>
